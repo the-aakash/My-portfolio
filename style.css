@@ -1,0 +1,302 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #ffffff;
+    --accent: #38bdf8;
+}
+
+body.light {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #111827;
+    --accent: #2563eb;
+}
+
+body.blue {
+    --bg: #061a40;
+    --card: #0b2545;
+    --text: #ffffff;
+    --accent: #4cc9f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    transition: .3s;
+}
+
+/* HEADER */
+
+
+header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    backdrop-filter: blur(10px);
+    background: rgba(0, 0, 0, .15);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+#themeSwitcher {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 70px 8%;
+    gap: 50px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h1 {
+    font-size: 32px;
+}
+
+.hero-text h2 {
+    font-size: 58px;
+    margin: 10px 0;
+}
+
+.hero-text h3 {
+    color: var(--accent);
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+.hero-text p {
+    max-width: 700px;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    margin-right: 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    background: var(--accent);
+    color: white;
+    transition: .3s;
+}
+
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.secondary {
+    background: transparent;
+    border: 2px solid var(--accent);
+    color: var(--text);
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image img {
+    width: 350px;
+    height: 350px;
+    object-fit: cover;
+
+    border-radius: 50%;
+    border: 5px solid var(--accent);
+
+    box-shadow: 0 0 30px var(--accent);
+}
+
+/* SECTIONS */
+
+section {
+    padding: 100px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 40px;
+    color: var(--accent);
+}
+
+/* CARD */
+
+.card {
+    background: var(--card);
+
+    padding: 25px;
+    border-radius: 18px;
+
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--card);
+
+    text-align: center;
+    padding: 20px;
+
+    border-radius: 14px;
+
+    font-weight: 600;
+
+    transition: .3s;
+}
+
+.skill-card:hover {
+    background: var(--accent);
+}
+
+/* PROJECTS */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* TIMELINE */
+
+.timeline {
+    display: grid;
+    gap: 25px;
+}
+
+/* CONTACT */
+
+#contact .card {
+    max-width: 700px;
+    margin: auto;
+}
+
+#contact p {
+    margin: 15px 0;
+    font-size: 18px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: var(--card);
+}
+
+/* ANIMATION */
+
+.card,
+.skill-card {
+    animation: fadeUp .7s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:900px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .hero-text h2 {
+        font-size: 42px;
+    }
+
+    .hero-image img {
+        width: 250px;
+        height: 250px;
+    }
+
+    .secondary:hover {
+        background: var(--accent);
+        color: white;
+    }
+}
