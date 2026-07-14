@@ -1,7 +1,6 @@
 // =======================
 // TYPING ANIMATION
 // =======================
-
 const roles = [
     "Software Developer",
     "Java Developer",
@@ -16,14 +15,10 @@ let isDeleting = false;
 const typingElement = document.getElementById("typing");
 
 function typeEffect() {
-
     const currentRole = roles[roleIndex];
 
     if (!isDeleting) {
-
-        typingElement.textContent =
-            currentRole.substring(0, charIndex + 1);
-
+        typingElement.textContent = currentRole.substring(0, charIndex + 1);
         charIndex++;
 
         if (charIndex === currentRole.length) {
@@ -31,12 +26,8 @@ function typeEffect() {
             setTimeout(typeEffect, 1500);
             return;
         }
-
     } else {
-
-        typingElement.textContent =
-            currentRole.substring(0, charIndex - 1);
-
+        typingElement.textContent = currentRole.substring(0, charIndex - 1);
         charIndex--;
 
         if (charIndex === 0) {
@@ -52,168 +43,110 @@ function typeEffect() {
     setTimeout(typeEffect, isDeleting ? 50 : 100);
 }
 
-typeEffect();
-
+// Start Typing Effect
+if (typingElement) {
+    typeEffect();
+}
 
 // =======================
 // THEME SWITCHER
 // =======================
+document.addEventListener("DOMContentLoaded", () => {
+    const buttons = document.querySelectorAll(".theme-btn");
+    const body = document.documentElement;
 
-const themeSwitcher =
-    document.getElementById("themeSwitcher");
+    const setActiveButton = (theme) => {
+        buttons.forEach((btn) => {
+            if (btn.getAttribute("data-theme") === theme) {
+                btn.classList.add("active");
+            } else {
+                btn.classList.remove("active");
+            }
+        });
+    };
 
-// Load Saved Theme
+    const setTheme = (theme) => {
+        body.setAttribute("data-theme", theme);
+        localStorage.setItem("portfolio-theme", theme);
+        setActiveButton(theme);
+    };
 
-const savedTheme =
-    localStorage.getItem("portfolioTheme");
+    buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+            const selectedTheme = button.getAttribute("data-theme");
+            setTheme(selectedTheme);
+        });
+    });
 
-if (savedTheme) {
-
-    document.body.classList.add(savedTheme);
-    themeSwitcher.value = savedTheme;
-}
-
-// Change Theme
-
-themeSwitcher.addEventListener("change", () => {
-
-    document.body.classList.remove(
-        "light",
-        "blue"
-    );
-
-    const selectedTheme =
-        themeSwitcher.value;
-
-    if (selectedTheme !== "dark") {
-        document.body.classList.add(selectedTheme);
-    }
-
-    localStorage.setItem(
-        "portfolioTheme",
-        selectedTheme
-    );
+    // Defaulting to dark mode to match your standard look, or pull saved
+    const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+    setTheme(savedTheme);
 });
-
 
 // =======================
 // SCROLL REVEAL EFFECT
 // =======================
-
-const revealElements =
-    document.querySelectorAll(
-        ".card, .skill-card"
-    );
+const revealElements = document.querySelectorAll(".card, .skill-card");
 
 function revealOnScroll() {
-
     revealElements.forEach(element => {
-
-        const windowHeight =
-            window.innerHeight;
-
-        const elementTop =
-            element.getBoundingClientRect().top;
-
+        const windowHeight = window.innerHeight;
+        const elementTop = element.getBoundingClientRect().top;
         const revealPoint = 100;
 
         if (elementTop < windowHeight - revealPoint) {
-
             element.style.opacity = "1";
-            element.style.transform =
-                "translateY(0)";
-
+            element.style.transform = "translateY(0)";
         }
     });
 }
 
-window.addEventListener(
-    "scroll",
-    revealOnScroll
-);
-
+window.addEventListener("scroll", revealOnScroll);
 revealOnScroll();
-
 
 // =======================
 // ACTIVE NAV LINK
 // =======================
-
-const sections =
-    document.querySelectorAll("section");
-
-const navLinks =
-    document.querySelectorAll("nav a");
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll("nav a");
 
 window.addEventListener("scroll", () => {
-
     let current = "";
 
     sections.forEach(section => {
-
-        const sectionTop =
-            section.offsetTop - 150;
-
-        const sectionHeight =
-            section.clientHeight;
-
-        if (
-            pageYOffset >= sectionTop
-        ) {
+        const sectionTop = section.offsetTop - 150;
+        if (window.scrollY >= sectionTop) {
             current = section.getAttribute("id");
         }
     });
 
     navLinks.forEach(link => {
-
         link.classList.remove("active");
-
-        if (
-            link.getAttribute("href") ===
-            "#" + current
-        ) {
+        if (link.getAttribute("href") === "#" + current) {
             link.classList.add("active");
         }
     });
 });
 
-
 // =======================
 // PROFILE IMAGE HOVER
 // =======================
-
-const profileImage =
-    document.querySelector(".hero-image img");
+const profileImage = document.querySelector(".hero-image img");
 
 if (profileImage) {
+    profileImage.addEventListener("mouseenter", () => {
+        profileImage.style.transform = "scale(1.05)";
+    });
 
-    profileImage.addEventListener(
-        "mouseenter",
-        () => {
-            profileImage.style.transform =
-                "scale(1.05)";
-        }
-    );
-
-    profileImage.addEventListener(
-        "mouseleave",
-        () => {
-            profileImage.style.transform =
-                "scale(1)";
-        }
-    );
+    profileImage.addEventListener("mouseleave", () => {
+        profileImage.style.transform = "scale(1)";
+    });
 }
-
 
 // =======================
 // YEAR AUTO UPDATE
 // =======================
-
-const footer =
-    document.querySelector("footer p");
-
-if (footer) {
-
-    footer.innerHTML =
-        `© ${new Date().getFullYear()} Aakash Kumar Verma. All Rights Reserved.`;
+const footerElement = document.querySelector("footer p");
+if (footerElement) {
+    footerElement.innerHTML = `© ${new Date().getFullYear()} Aakash Kumar Verma. All Rights Reserved.`;
 }
